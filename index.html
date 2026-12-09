@@ -140,6 +140,40 @@
       .remote-phone-frame { width: min(calc((100dvh - 100px) * 9 / 16), 100%, 350px); }
       .control-panel { width: 100%; max-height: none; padding: 20px; }
     }
+    .host-dialog { width: min(1120px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; border-radius: 24px; padding: 26px; background: linear-gradient(145deg, #15223a, #0c1528); border: 1px solid #344765; box-shadow: 0 30px 100px #0008; }
+    .host-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .host-heading h2 { font-size: 25px; font-weight: 700; letter-spacing: -.8px; margin-top: 5px; }
+    .host-subtitle { color: #8096b8; font-size: 11px; margin-top: 6px; }
+    .host-actions { display: flex; align-items: center; gap: 9px; }
+    .host-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .host-metric { padding: 17px; border: 1px solid #2b3c59; border-radius: 15px; background: #111e34; min-width: 0; }
+    .host-metric-label { display: flex; justify-content: space-between; align-items: center; color: #95aaca; font-size: 11px; gap: 8px; }
+    .host-metric-label i { color: #77aeff; }
+    .host-metric-value { font-size: 28px; line-height: 1.3; font-weight: 700; letter-spacing: -.7px; margin-top: 9px; color: #e4eeff; }
+    .host-metric-note { font-size: 10px; color: #7f97b9; margin-top: 7px; min-height: 15px; overflow-wrap: anywhere; }
+    .host-meter { height: 4px; background: #273650; border-radius: 4px; margin-top: 13px; overflow: hidden; }
+    .host-meter span { display: block; height: 100%; width: 0; background: #639fff; border-radius: inherit; transition: width .3s; }
+    .host-panels { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-top: 14px; }
+    .host-panel { border: 1px solid #2b3c59; border-radius: 16px; padding: 18px; background: #0e1a2d; min-width: 0; }
+    .host-panel h3 { font-size: 13px; font-weight: 700; }
+    .host-chart-legend { display: flex; align-items: center; gap: 14px; color: #93a9c9; font-size: 10px; margin-top: 8px; }
+    .host-chart-legend span::before { content: ''; display: inline-block; width: 7px; height: 7px; background: #70aaff; border-radius: 50%; margin-right: 5px; }
+    .host-chart-legend span:nth-child(2)::before { background: #68deb0; }
+    .host-chart { display: block; width: 100%; height: auto; margin-top: 14px; }
+    .host-chart text { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #647d9f; }
+    .host-power-main { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0 10px; }
+    .host-power-main strong { font-size: 27px; font-weight: 700; letter-spacing: -.5px; }
+    .host-power-description { color: #8299bb; font-size: 10px; line-height: 1.65; }
+    .host-power-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; border-top: 1px solid #ffffff0a; padding-top: 12px; margin-top: 12px; font-size: 11px; }
+    .host-power-row small { display: block; color: #7e96b8; font-size: 9px; margin-top: 4px; }
+    .host-power-row strong { font-size: 12px; white-space: nowrap; color: #d5e6ff; }
+    .host-extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .host-extra { border-radius: 13px; padding: 14px 16px; background: #ffffff03; border: 1px solid #283a55; }
+    .host-extra-label { color: #8299bb; font-size: 10px; }
+    .host-extra-value { color: #d8e8ff; font-size: 15px; margin-top: 5px; }
+    .host-footer { display: flex; justify-content: space-between; gap: 12px; font-size: 9px; color: #6d86aa; margin-top: 17px; }
+    .host-error { border: 1px solid #ef718750; color: #ffc1cd; background: #ef577610; border-radius: 10px; padding: 10px 12px; font-size: 11px; margin-bottom: 15px; }
+    @media (max-width: 760px) { .host-dialog { padding: 18px; max-height: calc(100dvh - 24px); } .host-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .host-panels { grid-template-columns: minmax(0, 1fr); } .host-extras { grid-template-columns: minmax(0, 1fr); gap: 8px; } .host-actions .live-badge { display: none; } .host-metric-value { font-size: 24px; } .host-footer { flex-direction: column; gap: 5px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
@@ -151,6 +185,7 @@
         <div><div class="brand-name">redroid<span>farm</span><span style="color:#7791b7;font-size:10px;margin-left:8px;letter-spacing:0">/ 13</span></div><div class="brand-subtitle">Your Android control center</div></div>
       </div>
       <div class="header-actions">
+        <button id="btnHostMetrics" class="btn"><i class="fas fa-gauge-high"></i> Host resources</button>
         <button id="btnInstallApkModal" class="btn"><i class="fas fa-box"></i> Install APK</button>
         <button id="btnSetupAllPlaybots" class="btn"><i class="fas fa-robot"></i> PlayBots setup</button>
         <button id="btnStartAll" class="btn btn-icon" title="Start all devices" aria-label="Start all devices"><i class="fas fa-play" style="color:#74dfb5"></i></button>
@@ -219,6 +254,41 @@
         <div class="panel-footer"><button onclick="launchScrcpy(activeRemoteDevice)" class="btn"><i class="fas fa-arrow-up-right-from-square" style="color:#89b7ff"></i> Open native window <span style="color:#7189ad;font-size:9px">scrcpy</span></button></div>
       </aside>
     </div>
+  </div>
+
+  <div id="modalHostMetrics" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="hostMetricsTitle" tabindex="-1">
+    <section class="host-dialog">
+      <header class="host-heading">
+        <div><div class="eyebrow">Hardware monitor</div><h2 id="hostMetricsTitle">Your machine</h2><p id="hostCpuModel" class="host-subtitle">Reading Linux host sensors...</p></div>
+        <div class="host-actions"><span id="hostMetricsStatus" class="live-badge" role="status">Connecting</span><button id="btnRefreshHost" class="btn btn-icon" title="Refresh host metrics" aria-label="Refresh host metrics"><i class="fas fa-rotate"></i></button><button id="btnCloseHost" class="btn btn-icon" title="Close (Esc)" aria-label="Close host resources"><i class="fas fa-xmark"></i></button></div>
+      </header>
+      <p id="hostMetricsError" class="host-error hidden" role="alert"></p>
+      <div class="host-summary">
+        <article class="host-metric"><div class="host-metric-label">CPU usage<i class="fas fa-microchip"></i></div><div id="hostCpuValue" class="host-metric-value">—</div><p id="hostCpuNote" class="host-metric-note">Waiting for a sample</p><div class="host-meter"><span id="hostCpuBar"></span></div></article>
+        <article class="host-metric"><div class="host-metric-label">Memory<i class="fas fa-memory"></i></div><div id="hostMemoryValue" class="host-metric-value">—</div><p id="hostMemoryNote" class="host-metric-note">Used / total RAM</p><div class="host-meter"><span id="hostMemoryBar" style="background:#68deb0"></span></div></article>
+        <article class="host-metric"><div class="host-metric-label">Root filesystem<i class="fas fa-hard-drive"></i></div><div id="hostDiskValue" class="host-metric-value">—</div><p id="hostDiskNote" class="host-metric-note">Used / total storage</p><div class="host-meter"><span id="hostDiskBar" style="background:#b19aff"></span></div></article>
+        <article class="host-metric"><div class="host-metric-label">CPU temperature<i class="fas fa-temperature-half"></i></div><div id="hostTempValue" class="host-metric-value">—</div><p id="hostTempNote" class="host-metric-note">Looking for a CPU sensor</p><div class="host-meter"><span id="hostTempBar" style="background:#f3bd77"></span></div></article>
+      </div>
+      <div class="host-panels">
+        <section class="host-panel"><h3>Usage history</h3><div class="host-chart-legend"><span>CPU</span><span>RAM</span><small style="margin-left:auto;color:#6882a6">Last 2 minutes</small></div>
+          <svg id="hostHistoryChart" class="host-chart" viewBox="0 0 520 190" role="img" aria-label="CPU and RAM usage history, from 0 to 100 percent">
+            <g stroke="#2a3c58" stroke-width="1"><path d="M34 16H510M34 87H510M34 158H510" stroke-dasharray="3 5"/></g><g><text x="0" y="20">100%</text><text x="6" y="91">50%</text><text x="12" y="162">0%</text><text x="34" y="181">−2 min</text><text x="484" y="181">Now</text></g>
+            <path id="hostRamHistory" fill="none" stroke="#68deb0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path id="hostCpuHistory" fill="none" stroke="#70aaff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg><p id="hostHistoryNote" class="host-power-description">History builds while the monitor is open.</p>
+        </section>
+        <section class="host-panel"><h3>Power &amp; energy sensors</h3><div class="host-power-main"><div><p id="hostPowerLabel" class="host-power-description">System / PSU power</p><strong id="hostPowerValue">—</strong></div><i class="fas fa-bolt" style="color:#f6cc79;font-size:23px"></i></div><p id="hostPowerNote" class="host-power-description">Checking available hardware meters...</p>
+          <div class="host-power-row"><div>CPU package power<small id="hostCpuPowerNote">RAPL energy counters</small></div><strong id="hostCpuPowerValue">—</strong></div>
+          <div class="host-power-row"><div>Power source<small id="hostBatteryNote">Checking battery and AC adapter</small></div><strong id="hostAcValue">—</strong></div>
+          <div id="hostBatteryRows"></div>
+        </section>
+      </div>
+      <div class="host-extras">
+        <article class="host-extra"><p class="host-extra-label">Network throughput · physical adapters</p><p id="hostNetworkValue" class="host-extra-value">—</p><p id="hostNetworkNote" class="host-metric-note">Waiting for a sample</p></article>
+        <article class="host-extra"><p class="host-extra-label">Swap usage</p><p id="hostSwapValue" class="host-extra-value">—</p><p id="hostSwapNote" class="host-metric-note">Used / total swap</p></article>
+        <article class="host-extra"><p class="host-extra-label">Host uptime</p><p id="hostUptimeValue" class="host-extra-value">—</p><p class="host-metric-note">Since the last system boot</p></article>
+      </div>
+      <footer class="host-footer"><span>Host-wide readings · includes all applications and containers</span><span id="hostUpdatedAt">Updates every 2 seconds</span></footer>
+    </section>
   </div>
 
   <!-- Modal Novo Celular -->
@@ -758,6 +828,132 @@
         if (devicesRefreshPending) { devicesRefreshPending = false; loadDevices(); }
       }
     }
+
+    let hostMonitorTimer = null, hostMonitorController = null, hostMonitorGeneration = 0;
+    let hostMonitorReturnFocus = null;
+    const hostNumber = value => typeof value === 'number' && Number.isFinite(value);
+    function hostBytes(value) {
+      if (!hostNumber(value)) return '—';
+      const units = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
+      let unit = 0;
+      while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; }
+      return `${value.toFixed(unit >= 2 ? 1 : 0)} ${units[unit]}`;
+    }
+    function hostPercent(value) { return hostNumber(value) ? `${value.toFixed(1)}%` : '—'; }
+    function hostBar(id, value, maximum = 100) { $(id).style.width = `${hostNumber(value) ? Math.max(0, Math.min(100, value / maximum * 100)) : 0}%`; }
+    function hostWatts(value) { return hostNumber(value) ? `${value.toFixed(1)} W` : 'Unavailable'; }
+    function drawHostHistory(history, timestamp) {
+      for (const [key, id] of [['cpu', 'hostCpuHistory'], ['memory', 'hostRamHistory']]) {
+        let path = '', previous = null;
+        for (const sample of history) {
+          if (!hostNumber(sample[key]) || sample.timestamp < timestamp - 120) { previous = null; continue; }
+          const x = 34 + Math.max(0, Math.min(1, (sample.timestamp - timestamp + 120) / 120)) * 476;
+          const y = 158 - Math.max(0, Math.min(100, sample[key])) / 100 * 142;
+          path += `${previous !== null && sample.timestamp - previous < 8 ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)} `;
+          previous = sample.timestamp;
+        }
+        $(id).setAttribute('d', path);
+      }
+      $('hostHistoryNote').textContent = `${history.length} real sample${history.length === 1 ? '' : 's'} · missing readings are left blank.`;
+    }
+    function renderHostMetrics(data) {
+      const {cpu, memory, storage, temperature, network, swap, power} = data;
+      $('hostCpuModel').textContent = cpu.model || `Linux host · ${cpu.logical_cpus} logical CPUs`;
+      $('hostCpuValue').textContent = hostPercent(cpu.percent);
+      $('hostCpuNote').textContent = hostNumber(cpu.percent) ? `${cpu.logical_cpus} logical CPUs · host total` : 'Taking the first CPU sample...';
+      hostBar('hostCpuBar', cpu.percent);
+      $('hostMemoryValue').textContent = hostPercent(memory.percent);
+      $('hostMemoryNote').textContent = `${hostBytes(memory.used_bytes)} / ${hostBytes(memory.total_bytes)}`;
+      hostBar('hostMemoryBar', memory.percent);
+      $('hostDiskValue').textContent = hostPercent(storage.percent);
+      $('hostDiskNote').textContent = `${hostBytes(storage.used_bytes)} / ${hostBytes(storage.total_bytes)}`;
+      hostBar('hostDiskBar', storage.percent);
+      $('hostTempValue').textContent = hostNumber(temperature.celsius) ? `${temperature.celsius.toFixed(1)} °C` : 'Unavailable';
+      $('hostTempNote').textContent = temperature.source || 'No readable CPU temperature sensor';
+      hostBar('hostTempBar', temperature.celsius, 100);
+      $('hostNetworkValue').textContent = !network.interfaces.length ? 'Unavailable' : hostNumber(network.rx_bytes_per_second) ? `↓ ${hostBytes(network.rx_bytes_per_second)}/s  ↑ ${hostBytes(network.tx_bytes_per_second)}/s` : 'Sampling...';
+      $('hostNetworkNote').textContent = network.interfaces.join(' · ') || 'No physical adapters exposed';
+      $('hostSwapValue').textContent = swap.total_bytes ? `${hostBytes(swap.used_bytes)} / ${hostBytes(swap.total_bytes)}` : 'No swap configured';
+      $('hostSwapNote').textContent = `${hostPercent(swap.percent)} used`;
+      const seconds = data.uptime_seconds;
+      $('hostUptimeValue').textContent = hostNumber(seconds) ? `${Math.floor(seconds / 86400)}d ${Math.floor(seconds / 3600) % 24}h ${Math.floor(seconds / 60) % 60}m` : 'Unavailable';
+      const meter = power.meters[0];
+      $('hostPowerLabel').textContent = meter ? meter.label : 'System / PSU power';
+      $('hostPowerValue').textContent = meter ? hostWatts(meter.watts) : 'Not exposed';
+      $('hostPowerNote').textContent = meter ? `${meter.source} · hardware reading. Its scope is defined by the meter; it may not include wall/AC losses.` : 'No readable system / PSU meter is exposed by this machine. CPU and battery readings below are separate, not total PC consumption.';
+      const cpuPowerStatus = power.cpu.status;
+      $('hostCpuPowerValue').textContent = hostNumber(power.cpu.watts) ? hostWatts(power.cpu.watts) : cpuPowerStatus === 'permission_denied' ? 'Restricted' : cpuPowerStatus === 'warming_up' ? 'Sampling...' : 'Unavailable';
+      $('hostCpuPowerNote').textContent = cpuPowerStatus === 'permission_denied' ? 'Kernel energy counters require additional read permission.' : power.cpu.partial ? 'Partial RAPL reading · some CPU packages unavailable' : 'RAPL package energy · CPU only';
+      $('hostAcValue').textContent = power.ac_connected === true ? 'AC connected' : power.ac_connected === false ? 'On battery' : 'Unknown';
+      $('hostBatteryNote').textContent = power.batteries.length ? 'Battery flow is not the power drawn from the wall.' : 'No battery sensor detected';
+      const rows = $('hostBatteryRows'); rows.replaceChildren();
+      for (const battery of power.batteries) {
+        const row = document.createElement('div'); row.className = 'host-power-row';
+        const label = document.createElement('div'); label.textContent = `Battery ${battery.name}`;
+        const note = document.createElement('small'); note.textContent = `${battery.status}${hostNumber(battery.percent) ? ` · ${battery.percent}%` : ''}`;
+        const value = document.createElement('strong'); value.textContent = hostWatts(battery.watts);
+        label.appendChild(note); row.append(label, value); rows.appendChild(row);
+      }
+      drawHostHistory(data.history, data.timestamp);
+      $('hostUpdatedAt').textContent = `Updated ${new Date(data.timestamp * 1000).toLocaleTimeString('en-US')} · every 2s`;
+    }
+    async function refreshHostMetrics() {
+      clearTimeout(hostMonitorTimer);
+      if ($('modalHostMetrics').classList.contains('hidden') || hostMonitorController) return;
+      const generation = hostMonitorGeneration;
+      const controller = new AbortController(); hostMonitorController = controller;
+      $('btnRefreshHost').disabled = true;
+      try {
+        const response = await fetch('/api/host/metrics', {signal: controller.signal});
+        if (!response.ok) throw new Error(`Host metrics request failed (${response.status}).`);
+        const data = await response.json();
+        if (generation !== hostMonitorGeneration) return;
+        renderHostMetrics(data);
+        $('hostMetricsStatus').textContent = 'Live · 2s';
+        $('hostMetricsStatus').style.color = '#77e4bd';
+        $('hostMetricsError').classList.add('hidden');
+      } catch (error) {
+        if (error.name === 'AbortError' || generation !== hostMonitorGeneration) return;
+        $('hostMetricsStatus').textContent = 'Connection lost';
+        $('hostMetricsStatus').style.color = '#ffb48e';
+        $('hostMetricsError').textContent = 'Unable to refresh host metrics. Any values shown are from the last successful update. Retrying...';
+        $('hostMetricsError').classList.remove('hidden');
+      } finally {
+        if (hostMonitorController === controller) { hostMonitorController = null; $('btnRefreshHost').disabled = false; }
+        if (generation === hostMonitorGeneration && !$('modalHostMetrics').classList.contains('hidden')) hostMonitorTimer = setTimeout(refreshHostMetrics, 2000);
+      }
+    }
+    function closeHostMetrics() {
+      closeModal('modalHostMetrics');
+      hostMonitorGeneration++;
+      clearTimeout(hostMonitorTimer);
+      hostMonitorController?.abort(); hostMonitorController = null;
+      document.body.style.overflow = '';
+      document.querySelector('header.app-header').inert = false;
+      document.querySelector('main').inert = false;
+      if (hostMonitorReturnFocus?.isConnected) hostMonitorReturnFocus.focus();
+    }
+    $('btnHostMetrics').addEventListener('click', () => {
+      hostMonitorReturnFocus = document.activeElement;
+      hostMonitorGeneration++;
+      openModal('modalHostMetrics');
+      document.body.style.overflow = 'hidden';
+      document.querySelector('header.app-header').inert = true;
+      document.querySelector('main').inert = true;
+      $('btnCloseHost').focus(); refreshHostMetrics();
+    });
+    $('btnCloseHost').addEventListener('click', closeHostMetrics);
+    $('btnRefreshHost').addEventListener('click', refreshHostMetrics);
+    document.addEventListener('keydown', e => {
+      if ($('modalHostMetrics').classList.contains('hidden')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeHostMetrics(); }
+      if (e.key === 'Tab') {
+        const first = $('btnRefreshHost').disabled ? $('btnCloseHost') : $('btnRefreshHost');
+        const last = $('btnCloseHost');
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
 
     $('btnRefresh').addEventListener('click', loadDevices);
     loadDevices();

@@ -17,6 +17,8 @@ from urllib.parse import parse_qs, urlparse
 
 from PIL import Image
 
+from host_metrics import HostMonitor
+
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 APKS_DIR = ROOT / "apks"
@@ -31,6 +33,7 @@ APKS_DIR.mkdir(parents=True, exist_ok=True)
 screen_cache: dict[str, tuple[float, bytes]] = {}
 screen_lock = threading.Lock()
 creation_lock = threading.Lock()
+host_monitor = HostMonitor()
 
 
 def run_cmd(cmd: list[str], timeout: float = 15.0) -> tuple[int, str, str]:
@@ -289,6 +292,9 @@ class FarmHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
             return
+
+        if path == "/api/host/metrics":
+            return self._json(host_monitor.snapshot())
 
         if path == "/api/devices/defaults":
             containers = get_docker_containers()

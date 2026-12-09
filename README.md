@@ -32,7 +32,7 @@
 | **Manual text input** | Enter text in **Send text** and send it to the focused Android field. |
 | **Fleet management** | Create devices; start, stop, restart or delete them individually; start or stop the fleet from the header. |
 | **Automatic allocation** | Get an available device name and ADB port. Ports remain reserved while their devices are powered off. |
-| **Resource monitoring** | See per-device **RAM / CPU**, running-device counts and aggregate memory usage. |
+| **Resource monitoring** | See per-device **RAM / CPU**, running-device counts and aggregate memory usage. Open **Host resources** for machine-wide CPU, RAM, disk, temperature, network, swap, uptime and available power sensors. |
 | **Per-device HTTP proxy** | Apply or clear Android's global HTTP proxy setting for each device through the panel or API. |
 | **APK deployment** | Select a file from `apks/` and install it on one device or all online devices. |
 | **Native desktop view** | Launch `scrcpy` for the selected device when it is installed on the host. |
@@ -129,6 +129,20 @@ Click **Install APK**, select a file, choose a device or **All online devices**,
 4. Use **Send text**, **Quick controls** or the application shortcuts as needed.
 5. Press **Esc** or click the close button to leave the remote viewer.
 
+### Monitor the host machine
+
+Click **Host resources** in the header to open the hardware monitor. Readings refresh every two seconds while it is open; the chart keeps up to two minutes of real CPU and RAM samples. Host totals include all applications, not only Android containers.
+
+The monitor reads Linux `/proc` and `/sys` interfaces without new Python dependencies. Network rates use physical adapters to avoid counting Docker bridge traffic twice. RAM usage is calculated from `MemTotal − MemAvailable`.
+
+Power readings keep their original scope:
+
+- **System / PSU power** is shown only when a supported hardware meter exposes it, such as a Corsair PSU or a non-battery ACPI meter. The reading is labeled with its source; it is not automatically treated as power drawn from the wall.
+- **CPU package power** uses deltas from readable RAPL package energy counters, without adding overlapping core domains. Restricted counters are labeled **Restricted**.
+- **Battery power** is shown separately with charge state. A full battery reporting `0 W` does not mean the computer draws no power.
+
+Unavailable sensors stay unavailable; the monitor does not estimate PSU draw from CPU load or change sensor permissions. See the Linux kernel documentation for [powercap / RAPL](https://docs.kernel.org/power/powercap/powercap.html), [Corsair PSU telemetry](https://docs.kernel.org/hwmon/corsair-psu.html) and [ACPI power meters](https://docs.kernel.org/hwmon/acpi_power_meter.html).
+
 ### Optimize existing devices
 
 ```bash
@@ -147,6 +161,7 @@ All routes are relative to the dashboard address. Requests with a body use `Cont
 
 | Method | Route | Purpose |
 | --- | --- | --- |
+| `GET` | `/api/host/metrics` | Machine-wide metrics, power sensor availability and recent history |
 | `GET` | `/api/devices` | Device states, ADB ports, CPU/RAM and next available port |
 | `GET` | `/api/devices/defaults` | Available name and port for a new device |
 | `GET` | `/api/apks` | APK files in the local library |
@@ -218,7 +233,7 @@ Fleet operations report per-device results. Failed operations return an error ra
 
 ```bash
 # Regression tests for allocation, validation and fleet actions; Docker is mocked
-python3 -m unittest test_controls -v
+python3 -m unittest test_controls test_host_metrics -v
 
 # Local environment checks for Docker discovery, APKs and ADB port mapping
 python3 test_farm.py
@@ -237,9 +252,11 @@ python3 test_farm.py
 redroid-farm/
 ├── index.html                  # Dashboard and interactive remote viewer
 ├── server.py                   # HTTP API, Docker orchestration and ADB bridge
+├── host_metrics.py             # Read-only Linux host telemetry
 ├── start-farm.sh                # Runtime preparation and dashboard launcher
 ├── optimize-devices.sh          # Optional Android optimization script
 ├── test_controls.py             # Mocked regression tests
+├── test_host_metrics.py         # Host calculations and sensor-scope checks
 ├── test_farm.py                 # Local environment checks
 ├── apks/                       # Local APK library; binaries ignored
 ├── data/                       # Persistent device data; ignored
